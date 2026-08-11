@@ -6,6 +6,8 @@
 
 **Locked decisions L1–L18 are unchanged.** Every correction below strengthens a lock or completes a specification; none reverses a decision.
 
+**L19 added** in [IMPLEMENTATION-ARCHITECTURE.md](./IMPLEMENTATION-ARCHITECTURE.md) §0 — *historical conclusions are not immutable facts.* The source observation is immutable; the interpretation may evolve. This formalises K-1 as a lock.
+
 ---
 
 ## 0. Five problems discovered while applying and validating the corrections

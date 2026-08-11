@@ -6,7 +6,16 @@
 >
 > v1.1 remains the record of the eighteen locked decisions and the nine changes that superseded v1.0. Documents 00–08 remain the detailed reference for everything later versions do not change.
 
-**Status:** **VALIDATED at v1.2.** Ready for implementation architecture. No implementation exists — nothing has been coded, scaffolded, or committed as application code.
+**Status:** **Phase 3 — Implementation Architecture complete.** Validated at v1.2 (18/18 invariants). No implementation exists — nothing has been coded, scaffolded, or committed as application code.
+
+```
+PHASE 1 THINK      ████████████████████ 100% ✓
+PHASE 2 VALIDATE   ████████████████████ 100% ✓
+PHASE 3 IMPL ARCH  ████████████████████ 100% ✓
+PHASE 4 BUILD      ░░░░░░░░░░░░░░░░░░░░   0%
+PHASE 5 TEST       ░░░░░░░░░░░░░░░░░░░░   0%
+PHASE 6 DEPLOY     ░░░░░░░░░░░░░░░░░░░░   0%
+```
 
 **Purpose:** Define the product and technical architecture completely enough that implementation can begin without major architectural ambiguity — and kill the weak ideas before they become code.
 
@@ -18,6 +27,7 @@
 |---|---|---|
 | **★** | [**ARCHITECTURE-v1.2.md**](./ARCHITECTURE-v1.2.md) | **AUTHORITATIVE.** Corrected architecture — ledger completeness, source-intrinsic identity, determinism contract, commit protocol, AI claim contract |
 | **★** | [**VALIDATION-v1.2.md**](./VALIDATION-v1.2.md) | **VALIDATED.** Targeted re-run of the 7 failing scenarios; 18/18 invariants; 3 declared residual risks |
+| **★** | [**IMPLEMENTATION-ARCHITECTURE.md**](./IMPLEMENTATION-ARCHITECTURE.md) | **Phase 3 — CURRENT.** Technical plan: repos, Next.js, GitHub, extraction, schemas, rebuild engine, concurrency, claim contract, auth, design system, testing |
 | ○ | [ARCHITECTURE-FREEZE-v1.1.md](./ARCHITECTURE-FREEZE-v1.1.md) | Superseded by v1.2. Records the 18 locked decisions and the 9 changes that superseded v1.0 |
 | ○ | [VALIDATION-v1.1.md](./VALIDATION-v1.1.md) | Superseded. The 18-scenario run that found the 6 failures v1.2 corrects |
 | 0 | [00-challenges-and-conflicts.md](./00-challenges-and-conflicts.md) | **Read first.** Where the brief contradicts itself or is architecturally unsound, and what I recommend instead. Twelve challenges, each with a recommendation. |
