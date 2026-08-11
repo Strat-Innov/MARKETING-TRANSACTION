@@ -2,13 +2,13 @@
 
 A Git-native marketing intelligence platform for Filinvest Alabang Inc. It turns monthly SOA/PDF documents into a validated, versioned, auditable historical dataset — and presents that dataset as an evidence-first dashboard with an AI interpretation layer on top.
 
-> **Status: THINK / DESIGN phase.** No application code exists yet. This repository currently contains the architecture and product design only.
+> **Status: Design v1.1 — ARCHITECTURE FROZEN**, pending failure-scenario validation. No application code exists yet. This repository is the **application** repo; financial data lives in a separate private repository.
 
 ## Start here
 
-**→ [`docs/design/`](./docs/design/README.md)**
+**→ [`docs/design/ARCHITECTURE-FREEZE-v1.1.md`](./docs/design/ARCHITECTURE-FREEZE-v1.1.md)** — authoritative. Eighteen locked decisions, answered questions, and nine changes that supersede parts of v1.0.
 
-Read [`00-challenges-and-conflicts.md`](./docs/design/00-challenges-and-conflicts.md) first — it documents where the design deliberately departs from the original brief, and why.
+Then [`docs/design/`](./docs/design/README.md) for the full v1.0 detail, starting with [`00-challenges-and-conflicts.md`](./docs/design/00-challenges-and-conflicts.md) — where the design departs from the original brief, and why.
 
 ## The idea in one paragraph
 
@@ -30,6 +30,17 @@ Vercel runs a Next.js application that ingests SOA PDFs, validates them determin
 | [07 — Scope, risks, recommendation](./docs/design/07-scope-risks-recommendation.md) | MVP boundary, future expansion, risk register, final recommendation |
 | [08 — Decisions and open questions](./docs/design/08-decisions-and-open-questions.md) | What to freeze before building, and the 7 questions that need answers |
 
+## Repositories
+
+| Repository | Role |
+|---|---|
+| `MARKETING-TRANSACTION` (this) | Application — Next.js, TypeScript, UI, analytics engine, validation engine, AI orchestration, schemas, tests |
+| `SOA-MARKETING-INTELLIGENCE-DATA` | Private data — source ledgers, monthly snapshots, Markdown, consolidations, associations, patterns, entity registry |
+
+Financial data history is never mixed into the application repository. Code deploys independently of data; importing an SOA never means deploying the application.
+
 ## Next step
 
-Answer the open questions in [08](./docs/design/08-decisions-and-open-questions.md) — particularly **Q1** (may a second private data repository be created?) and **Q2** (may SOA-derived data be sent to an AI provider?). Both are blocking: Q1 for the first stage of implementation, Q2 for the AI layer.
+**Failure-scenario validation** of the frozen design — twelve candidate scenarios are listed in [v1.1 §16](./docs/design/ARCHITECTURE-FREEZE-v1.1.md). Implementation begins after that passes.
+
+One build-gate remains open: **Q2** — the AI layer is not implemented until the provider and privacy posture are explicitly approved. Structured analytical context only; never raw SOA PDFs.

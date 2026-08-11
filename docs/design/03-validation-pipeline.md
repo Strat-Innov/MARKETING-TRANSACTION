@@ -2,6 +2,8 @@
 
 Covers deliverables 12–15. Everything in this document is deterministic and unit-testable. No AI participates in any decision here.
 
+> **⚠️ v1.1 adds a gate.** **V9 CONFLICT CHECK is replaced by the Source Coverage Model** ([v1.1 §6](./ARCHITECTURE-FREEZE-v1.1.md)): pairwise coverage-interval and campaign-set analysis across all sources in a period. `BLK_SOURCING_MODE_CONFLICT` is superseded by `BLK_CAMPAIGN_COLLISION`, `BLK_SUBSUMPTION`, and `BLK_REDUNDANT_FULL_COVERAGE`. Coverage **gaps** are informational, never blocking.
+
 ---
 
 ## 12. SOA Validation Specification

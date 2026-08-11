@@ -1,5 +1,10 @@
 # 02 — Data Model
 
+> **⚠️ Superseded in part by [v1.1](./ARCHITECTURE-FREEZE-v1.1.md).** Three changes apply to everything below:
+> 1. **"Monthly record" is now "Monthly Intelligence Snapshot"** (v1.1 §4). `foldMonth()` → `buildSnapshot()`.
+> 2. **`sources[]` no longer lives inside the snapshot.** It is a separate canonical artifact, `YYYY-MM.ledger.json` (v1.1 §5). The snapshot is now 100% derived. The §10 schema below should be read with `sources` removed and the ledger schema in v1.1 §5 substituted.
+> 3. **Sources carry a `coverage` block** and are subject to overlap detection (v1.1 §6). `sourcingMode` is now derived, not declared.
+
 Covers deliverables 8–11.
 
 ---

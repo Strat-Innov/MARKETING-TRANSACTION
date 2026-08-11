@@ -1,5 +1,7 @@
 # 06 — Engineering
 
+> **⚠️ v1.1:** the **authentication mechanism is now fully specified** in [v1.1 §10](./ARCHITECTURE-FREEZE-v1.1.md) — OIDC provider, session handling, three-layer enforcement, role storage, credential isolation, and audit. §31 below states the roles; v1.1 §10 states how they are enforced. Repository structure also changes: the data repo is `SOA-MARKETING-INTELLIGENCE-DATA` and now stores `YYYY-MM.ledger.json` alongside the snapshot.
+
 Covers deliverables 31–36.
 
 ---

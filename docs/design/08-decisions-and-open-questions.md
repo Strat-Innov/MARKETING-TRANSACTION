@@ -1,5 +1,7 @@
 # 08 — Decisions to Freeze, and Open Questions
 
+> **⚠️ Superseded by [v1.1](./ARCHITECTURE-FREEZE-v1.1.md).** The decisions below are now **frozen** as the eighteen-item register in v1.1 §2, and **all seven open questions are answered** in v1.1 §3. Q1 = yes, separate private repo (`SOA-MARKETING-INTELLIGENCE-DATA`); Q6 = yes, backfill. Q2 remains the single **build-gate**: the AI layer is not implemented until the provider and privacy posture are explicitly approved — structured analytical context only, never raw SOA PDFs.
+
 ---
 
 ## Design decisions to freeze before implementation

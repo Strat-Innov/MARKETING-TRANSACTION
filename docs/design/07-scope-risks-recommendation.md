@@ -1,5 +1,11 @@
 # 07 — Scope, Risks, and Final Recommendation
 
+> **⚠️ Two v1.1 scope changes** ([v1.1](./ARCHITECTURE-FREEZE-v1.1.md)):
+> 1. **AI returns to MVP**, as Tier 1 "AI Data Review" (v1.1 §8). My deferral in §37 below is superseded — Tier 1 explains deterministic findings rather than generating them, which makes day-one AI safe. Deep recommendations still wait for month 3+.
+> 2. **Historical backfill is in scope** (v1.1 §11). This changes the launch profile materially: the intelligence layer starts at pattern maturity rather than cold.
+>
+> Risk register addition: **R5 (silent double-counting) is now mitigated by the Source Coverage Model** rather than the binary sourcing-mode flag.
+
 Covers deliverables 37–40.
 
 ---

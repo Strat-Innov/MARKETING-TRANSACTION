@@ -1,6 +1,12 @@
 # SOA Marketing Intelligence — THINK / DESIGN Phase
 
-**Status:** Design proposal. No implementation. Nothing here has been coded, scaffolded, or committed as application code.
+> ## ⚠️ Read [`ARCHITECTURE-FREEZE-v1.1.md`](./ARCHITECTURE-FREEZE-v1.1.md) first
+>
+> **v1.1 is FROZEN and authoritative.** It records eighteen locked decisions, answers the open questions, and specifies nine changes that supersede parts of documents 00–08 below. Documents 00–08 remain the detailed reference for everything v1.1 does not change.
+>
+> Materially superseded: the source ledger is now a **separate canonical artifact** (§5), source **coverage and overlap detection** replaces the `sourcingMode` mechanism (§6), confidence gains a **cross-source corroboration** factor (§9), AI ships from **day one in three tiers** (§8), and "monthly record" is now **Monthly Intelligence Snapshot** (§4).
+
+**Status:** Frozen at v1.1, pending failure-scenario validation. No implementation. Nothing here has been coded, scaffolded, or committed as application code.
 
 **Purpose:** Define the product and technical architecture completely enough that implementation can begin without major architectural ambiguity — and kill the weak ideas before they become code.
 
@@ -10,6 +16,7 @@
 
 | # | Document | Covers |
 |---|---|---|
+| **★** | [**ARCHITECTURE-FREEZE-v1.1.md**](./ARCHITECTURE-FREEZE-v1.1.md) | **Authoritative.** 18 locked decisions, answered questions, 9 superseding changes, failure-scenario plan |
 | 0 | [00-challenges-and-conflicts.md](./00-challenges-and-conflicts.md) | **Read first.** Where the brief contradicts itself or is architecturally unsound, and what I recommend instead. Twelve challenges, each with a recommendation. |
 | 1 | [01-architecture.md](./01-architecture.md) | Deliverables 1–7: Executive summary, product definition, design principles, end-to-end workflow, architecture diagram, Vercel architecture, GitHub architecture |
 | 2 | [02-data-model.md](./02-data-model.md) | Deliverables 8–11: Source/SOA model, data contract, monthly JSON schema, monthly Markdown schema |

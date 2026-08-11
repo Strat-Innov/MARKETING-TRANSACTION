@@ -4,6 +4,10 @@ Covers deliverables 16–23.
 
 Everything in §16–§21 is deterministic. AI appears only in §22–§23, and only downstream of finished analytics.
 
+> **⚠️ Two v1.1 changes** ([v1.1](./ARCHITECTURE-FREEZE-v1.1.md)):
+> 1. **The confidence formula gains a fifth factor** — cross-source *corroboration*, weighted 0.20 (v1.1 §9). New weights: support 0.35 · persistence 0.30 · recency 0.15 · corroboration 0.20. Bands, gates, and the cold-start ceiling are unchanged.
+> 2. **AI ships from month 1 in three tiers** (v1.1 §8), superseding the deferral in [07](./07-scope-risks-recommendation.md). Tier 1 *explains* deterministic findings; it may not compare periods, assert trends, or recommend. Tier gating is enforced by the claim validator, not by prompt.
+
 ---
 
 ## 16. Pattern Intelligence Model

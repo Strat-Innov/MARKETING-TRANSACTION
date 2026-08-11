@@ -1,5 +1,7 @@
 # 00 — Challenges, Conflicts, and Where I Disagree With the Brief
 
+> **v1.1 status:** all twelve challenges were **accepted**. One mechanism changed: **C2's `sourcingMode` flag is superseded by the Source Coverage Model** ([v1.1 §6](./ARCHITECTURE-FREEZE-v1.1.md)) — same intent, far more precise. Note the correction recorded there: *bare interval overlap is not evidence of double-counting*; only campaign collision and subsumption block.
+
 The brief asked me to challenge assumptions, identify conflicts between requirements, and recommend the better solution rather than blindly following both. This document is that work. Everything downstream is designed around these conclusions.
 
 Each item states the conflict, why it matters, and the recommendation. Twelve are material. Nothing here is a style preference.
