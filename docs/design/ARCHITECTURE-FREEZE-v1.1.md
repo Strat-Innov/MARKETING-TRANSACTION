@@ -1,6 +1,14 @@
 # Design v1.1 — Architecture Freeze
 
-**Status:** FROZEN, pending failure-scenario validation.
+> ## ⚠️ VALIDATED WITH CONDITIONS — see [`VALIDATION-v1.1.md`](./VALIDATION-v1.1.md)
+>
+> Failure-scenario validation found **6 of 18 scenarios failing as frozen**, including the critical one:
+>
+> **F12 FAILS.** The ledger schema in §5 below stores `campaignLineIds` — identifiers only — not campaign facts. Source Ledgers + Entity Registry are therefore **not** currently sufficient to rebuild derived state, and after PDF retention expires the data is unrecoverable. **INV-04 and INV-16 do not hold as written.**
+>
+> Eight architecture-level corrections (C-1…C-8) are required. **None changes a locked decision**; six strengthen them. No correction has been applied — this document remains as frozen.
+
+**Status:** FROZEN — conditionally validated. Corrections pending as v1.2.
 **Supersedes:** v1.0 (documents 00–08) where they conflict. This document is authoritative.
 **Next step:** validate the frozen design against failure scenarios (§16). Implementation does not begin until that passes.
 
@@ -161,6 +169,14 @@ This is a stronger guarantee than v1.0 offered, it makes `REBUILD_MONTH` trivial
 ```
 
 `campaignLineIds` is denormalized into the ledger deliberately: overlap detection needs it without loading the snapshot, and the ledger must be independently meaningful.
+
+> **⚠️ VALIDATION FINDING C-1 — this schema is incomplete and blocks F12.**
+>
+> Storing only `campaignLineIds` makes the ledger a *manifest* of what was imported rather than the *canonical record of what the source contained*. The campaign facts — raw name, spend, impressions, dates — exist **only** in the derived snapshot, so deleting snapshots destroys them irrecoverably once PDF retention lapses.
+>
+> The ledger must instead carry a full `campaigns[]` array per source (raw name, normalized name, spend, impressions, date range). Resolved entities and calculated metrics stay **out** — they are recomputed at rebuild time, which is exactly what makes entity merges and parser upgrades propagate correctly.
+>
+> See [`VALIDATION-v1.1.md`](./VALIDATION-v1.1.md) §F12 and §5.
 
 ---
 
