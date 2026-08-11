@@ -1,12 +1,12 @@
 # SOA Marketing Intelligence — THINK / DESIGN Phase
 
-> ## ⚠️ Read [`ARCHITECTURE-FREEZE-v1.1.md`](./ARCHITECTURE-FREEZE-v1.1.md) first
+> ## ✅ Current: [`ARCHITECTURE-v1.2.md`](./ARCHITECTURE-v1.2.md) — **VALIDATED**
 >
-> **v1.1 is FROZEN and authoritative.** It records eighteen locked decisions, answers the open questions, and specifies nine changes that supersede parts of documents 00–08 below. Documents 00–08 remain the detailed reference for everything v1.1 does not change.
+> **v1.2 is the authoritative architecture.** It applies C-1…C-9, M-1…M-5, D-1, D-2 and rule/version provenance to the v1.1 freeze, and passes targeted re-validation of all seven previously-failing scenarios. 18/18 invariants hold; 0 locked decisions changed.
 >
-> Materially superseded: the source ledger is now a **separate canonical artifact** (§5), source **coverage and overlap detection** replaces the `sourcingMode` mechanism (§6), confidence gains a **cross-source corroboration** factor (§9), AI ships from **day one in three tiers** (§8), and "monthly record" is now **Monthly Intelligence Snapshot** (§4).
+> v1.1 remains the record of the eighteen locked decisions and the nine changes that superseded v1.0. Documents 00–08 remain the detailed reference for everything later versions do not change.
 
-**Status:** Frozen at v1.1 · **CONDITIONALLY VALIDATED** — 8 corrections required as v1.2 before implementation ([validation report](./VALIDATION-v1.1.md)). No implementation. Nothing here has been coded, scaffolded, or committed as application code.
+**Status:** **VALIDATED at v1.2.** Ready for implementation architecture. No implementation exists — nothing has been coded, scaffolded, or committed as application code.
 
 **Purpose:** Define the product and technical architecture completely enough that implementation can begin without major architectural ambiguity — and kill the weak ideas before they become code.
 
@@ -16,8 +16,10 @@
 
 | # | Document | Covers |
 |---|---|---|
-| **★** | [**ARCHITECTURE-FREEZE-v1.1.md**](./ARCHITECTURE-FREEZE-v1.1.md) | **Authoritative.** 18 locked decisions, answered questions, 9 superseding changes |
-| **★** | [**VALIDATION-v1.1.md**](./VALIDATION-v1.1.md) | **Validation result: CONDITIONALLY VALIDATED.** 18 failure scenarios, 16 invariants, 8 required corrections |
+| **★** | [**ARCHITECTURE-v1.2.md**](./ARCHITECTURE-v1.2.md) | **AUTHORITATIVE.** Corrected architecture — ledger completeness, source-intrinsic identity, determinism contract, commit protocol, AI claim contract |
+| **★** | [**VALIDATION-v1.2.md**](./VALIDATION-v1.2.md) | **VALIDATED.** Targeted re-run of the 7 failing scenarios; 18/18 invariants; 3 declared residual risks |
+| ○ | [ARCHITECTURE-FREEZE-v1.1.md](./ARCHITECTURE-FREEZE-v1.1.md) | Superseded by v1.2. Records the 18 locked decisions and the 9 changes that superseded v1.0 |
+| ○ | [VALIDATION-v1.1.md](./VALIDATION-v1.1.md) | Superseded. The 18-scenario run that found the 6 failures v1.2 corrects |
 | 0 | [00-challenges-and-conflicts.md](./00-challenges-and-conflicts.md) | **Read first.** Where the brief contradicts itself or is architecturally unsound, and what I recommend instead. Twelve challenges, each with a recommendation. |
 | 1 | [01-architecture.md](./01-architecture.md) | Deliverables 1–7: Executive summary, product definition, design principles, end-to-end workflow, architecture diagram, Vercel architecture, GitHub architecture |
 | 2 | [02-data-model.md](./02-data-model.md) | Deliverables 8–11: Source/SOA model, data contract, monthly JSON schema, monthly Markdown schema |
@@ -38,11 +40,13 @@ Vercel runs a Next.js application that ingests monthly SOA PDFs, validates them 
 
 **FAI brand values — confirmed.** Palette and typeface supplied directly: teal `#0CB49D`, blue `#004AAD`, amber `#FFBD59`, red `#FF3131`, paper `#FAF9F6`, ink `#303032`; League Spartan for the wordmark. Visual direction was additionally grounded in a screenshot of the Filinvest Milestone Tracker reference application (the live URL is blocked by this environment's egress proxy). The design system in [05](./05-experience-and-design-system.md#29-fai-design-system) is built on these values, including the measured finding that **this palette is dark-theme-native** and requires derived ramp steps for the light theme.
 
+**Product decisions received.** D-1: source PDFs retained long-term in private object storage, never in Git — the ledger stays canonical, the PDF stays evidence, `sourceHash` binds them. D-2: an ambiguous entity match no longer blocks the import; the month imports with the entity as `UNKNOWN` and enters a resolution queue.
+
 ## Blocked input
 
 One decision remains outstanding and is flagged rather than assumed:
 
-- **Whether SOA financial data may be sent to a third-party AI provider.** This is a data-processing and policy decision, not an engineering one, and it determines whether the AI layer ships in MVP at all. See [08](./08-decisions-and-open-questions.md).
+- **Whether SOA-derived analytics may be sent to a third-party AI provider.** Structured analytical context only — never raw SOA PDFs. This is a data-processing and policy decision, not an engineering one, and it gates the AI layer only. Every other part of the system proceeds without it.
 
 ---
 
