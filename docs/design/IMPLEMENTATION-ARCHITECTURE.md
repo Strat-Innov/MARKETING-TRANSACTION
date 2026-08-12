@@ -533,11 +533,25 @@ interface RebuildContext {
 | `fold-month` | 1 | LEDGER, REGISTRY | SNAPSHOT |
 | `consolidate-year` | 2 | SNAPSHOT | CONSOLIDATED |
 | `derive-associations` | 3 | CONSOLIDATED | ASSOCIATIONS |
-| `derive-patterns` | 3 | CONSOLIDATED, ASSOCIATIONS | PATTERNS, NAMING_PATTERNS |
-| `derive-anomalies` | 3 | CONSOLIDATED, ASSOCIATIONS | ANOMALIES |
-| `render-markdown` | 4 | SNAPSHOT, ANOMALIES, ASSOCIATIONS | MARKDOWN |
+| `derive-patterns` | **4** | CONSOLIDATED, ASSOCIATIONS | PATTERNS, NAMING_PATTERNS |
+| `derive-anomalies` | **4** | CONSOLIDATED, ASSOCIATIONS | ANOMALIES |
+| `render-markdown` | **5** | SNAPSHOT, ANOMALIES, ASSOCIATIONS | MARKDOWN |
 
 Period-local anomalies are produced inside `fold-month`; history-dependent anomalies only in `derive-anomalies` (C-9).
+
+> **⚠️ C-9a — corrected during Stage 0, by this rule's own lint.**
+>
+> This table originally placed `derive-associations`, `derive-patterns` and
+> `derive-anomalies` all at order 3, while the latter two **read**
+> `ASSOCIATIONS`. That is a same-order read — the exact C-9 class of defect,
+> sitting in the very specification that introduced the rule to prevent it.
+>
+> The stage-dependency lint rejected it on its first execution, before any
+> pipeline code depended on the ordering. Associations now occupy their own
+> tier, making the order total and unambiguous; `StageOrder` is `1|2|3|4|5`.
+>
+> This is the strongest available argument for sequencing the gates into
+> Stage 0: the control caught its own author.
 
 ### Confidence in fixed-point (M-2)
 
